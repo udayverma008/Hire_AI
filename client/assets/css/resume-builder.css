@@ -61,7 +61,7 @@
 
 .text-button,
 .add-entry {
-    color: #7457e8;
+    color: #1677e8;
     border: 0;
     background: none;
     font: 700 12px 'DM Sans', sans-serif;
@@ -490,3 +490,5 @@
         break-inside: avoid
     }
 }
+
+.resume-builder-page{background:#f4f5f7}.resume-builder-page .editor-section,.resume-builder-page .builder-toolbar,.resume-builder-page .resume-paper{border-radius:6px;border-color:#e5e6eb;box-shadow:0 2px 8px #17172508}.resume-builder-page input,.resume-builder-page textarea,.resume-builder-page select{border-radius:5px}
