@@ -1,7 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recruiter dashboard | HireAI</title><link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/app.css"></head>
-<body><header class="header"><nav class="nav wrap"><a class="logo" href="../../index.html"><b>H</b> Hire<span>AI</span></a><div class="links"><a href="../jobs/jobs.html">Talent pool</a><a class="selected" href="recruiter.html">Dashboard</a></div><div class="actions"><a href="../auth/login.html">Log in</a></div></nav></header>
-<main class="wrap page dash-layout"><aside class="dash-side"><a class="active" href="recruiter.html">Overview</a><a href="#openings">Job openings</a><a href="#applicants">Applicants</a></aside><section class="dash-main"><span class="eyebrow">RECRUITER SPACE</span><h1 id="recruiterGreeting">Your hiring dashboard</h1><p id="recruiterMessage" class="muted">Loading your openings…</p><div class="metric-grid"><div class="metric"><strong id="recruiterJobCount">—</strong><small>Your active job posts</small></div><div class="metric"><strong id="recruiterApplicantCount">—</strong><small>Applicants received</small></div><div class="metric"><strong id="recruiterReviewCount">—</strong><small>Need review</small></div></div>
-<div class="panel" id="openings"><h2>Post a job</h2><form id="createJobForm" class="tool-form"><label>Role title<input name="title" required maxlength="120" placeholder="e.g. Product Designer"></label><label>Company<input name="company" required maxlength="120" placeholder="Company name"></label><label>Location<input name="location" required maxlength="120" placeholder="Remote or city · work style"></label><div class="field-grid"><label>Job type<select name="type" required><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label><label>Category<input name="category" required placeholder="Design, Engineering…"></label></div><label>Salary or range<input name="salary" placeholder="Optional"></label><label>Description<textarea name="description" required rows="5" placeholder="Describe the role and what the person will do"></textarea></label><label>Requirements <span class="muted">One per line</span><textarea name="requirements" rows="3" placeholder="Skills or experience needed"></textarea></label><button class="btn">Publish job</button><p id="jobFormStatus" role="status"></p></form></div>
-<div class="panel"><h2>Your openings</h2><div id="recruiterJobs"><p class="muted">Loading…</p></div></div><div class="panel" id="applicants"><h2>Applicants</h2><div id="recruiterApplications"><p class="muted">Loading…</p></div></div></section></main>
-<script src="../../assets/js/site-nav.js"></script><script src="../../assets/js/config.js"></script><script src="../../assets/js/api.js"></script><script src="../../assets/js/dashboard.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Recruiter dashboard | HireAI</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+</head>
+<body>
+    <header class="header"><nav class="nav"></nav></header>
+    <main class="wrap page recruiter-dashboard">
+        <div class="app-page-heading">
+            <div><span class="eyebrow">RECRUITER WORKSPACE</span><h2 id="recruiterGreeting">Welcome to your hiring workspace.</h2><p id="recruiterMessage">Post jobs and connect with interested students.</p></div>
+            <a class="btn" href="#post-job">＋ Post a job</a>
+        </div>
+        <section class="metric-grid recruiter-metrics">
+            <article class="metric"><span class="metric-icon">▤</span><strong id="recruiterJobCount">—</strong><small>Active job posts</small><span class="metric-caption">Roles open for applications</span></article>
+            <article class="metric"><span class="metric-icon">♙</span><strong id="recruiterApplicantCount">—</strong><small>Interested students</small><span class="metric-caption">Students who applied</span></article>
+            <article class="metric"><span class="metric-icon">◷</span><strong id="recruiterInterviewCount">0</strong><small>Scheduled interviews</small><span class="metric-caption">Saved in this browser</span></article>
+            <article class="metric"><span class="metric-icon">✓</span><strong id="recruiterReviewCount">—</strong><small>Need review</small><span class="metric-caption">Applications awaiting action</span></article>
+        </section>
+        <section class="panel recruiter-quick-links">
+            <div class="panel-heading"><div><span class="eyebrow">QUICK ACTIONS</span><h2>What would you like to do?</h2></div></div>
+            <div class="recruiter-actions-grid">
+                <a href="#post-job"><span class="quick-icon">＋</span><b>Post a job</b><small>Publish a new student opportunity</small></a>
+                <a href="candidates.html"><span class="quick-icon">♙</span><b>Find CVs</b><small>Review students interested in your roles</small></a>
+                <a href="interviews.html"><span class="quick-icon">◷</span><b>Assign an interview</b><small>Choose a student and set a time</small></a>
+                <a href="candidates.html#interested"><span class="quick-icon">♡</span><b>Interested students</b><small>Open your applicant list and profiles</small></a>
+            </div>
+        </section>
+        <div class="recruiter-content-grid">
+            <section class="panel" id="post-job">
+                <div class="panel-heading"><div><span class="eyebrow">CREATE OPENING</span><h2>Post a job</h2></div></div>
+                <form id="createJobForm" class="tool-form">
+                    <label>Role title<input name="title" required maxlength="120" placeholder="e.g. Product Designer"></label>
+                    <label>Company<input name="company" required maxlength="120" placeholder="Company name"></label>
+                    <label>Location<input name="location" required maxlength="120" placeholder="Remote or city · work style"></label>
+                    <div class="field-grid"><label>Job type<select name="type" required><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Internship</option></select></label><label>Category<input name="category" required placeholder="Design, Engineering…"></label></div>
+                    <label>Salary or range<input name="salary" placeholder="Optional"></label>
+                    <label>Description<textarea name="description" required rows="4" placeholder="Describe the role and what the student will do"></textarea></label>
+                    <label>Requirements <span class="muted">One per line</span><textarea name="requirements" rows="3" placeholder="Skills or experience needed"></textarea></label>
+                    <button class="btn" type="submit">Publish job</button><p id="jobFormStatus" role="status"></p>
+                </form>
+            </section>
+            <section class="panel" id="openings">
+                <div class="panel-heading"><div><span class="eyebrow">YOUR JOBS</span><h2>Active openings</h2></div><a href="#post-job">Post another job →</a></div>
+                <div id="recruiterJobs"><p class="muted">Loading your openings…</p></div>
+            </section>
+        </div>
+        <section class="panel interested-panel" id="interested">
+            <div class="panel-heading"><div><span class="eyebrow">STUDENT APPLICANTS</span><h2>Interested students</h2><p class="muted">Review a profile or schedule an interview with a student.</p></div><a class="button-primary-small" href="candidates.html">Find CVs →</a></div>
+            <div id="recruiterApplications"><p class="muted">Loading applicants…</p></div>
+        </section>
+    </main>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/dashboard.js"></script>
+</body>
+</html>
