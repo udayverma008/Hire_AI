@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Analytics | HireAI</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav"></nav>
+    </header>
+    <main class="wrap page">
+        <div class="app-page-heading">
+            <div><span class="eyebrow">RECRUITMENT PERFORMANCE</span>
+                <h2>Analytics</h2>
+                <p>Metrics from the jobs and applications available in this browser.</p>
+            </div><span class="demo-label">Browser data</span>
+        </div>
+        <section class="stat-grid">
+            <article class="stat-card"><small>Open jobs</small><b id="analyticsJobs">—</b><span>Currently listed</span>
+            </article>
+            <article class="stat-card"><small>Applications</small><b id="analyticsApplications">—</b><span>Across
+                    available roles</span></article>
+            <article class="stat-card"><small>Shortlisted</small><b id="analyticsShortlisted">—</b><span>Moved
+                    forward</span></article>
+            <article class="stat-card"><small>Hired</small><b id="analyticsHired">—</b><span>Marked hired</span>
+            </article>
+        </section>
+        <div class="two-column-layout">
+            <section class="panel chart-panel">
+                <div class="table-toolbar">
+                    <div>
+                        <h3>Application status</h3>
+                        <p>Distribution across current applications</p>
+                    </div>
+                </div>
+                <div class="status-chart" id="statusChart" role="img" aria-label="Applications by status"></div>
+                <div class="chart-legend" id="statusLegend"></div>
+            </section>
+            <section class="panel">
+                <div class="table-toolbar">
+                    <div>
+                        <h3>Jobs by department</h3>
+                        <p>Current openings by category</p>
+                    </div>
+                </div>
+                <div id="departmentChart" class="horizontal-chart"></div>
+            </section>
+        </div>
+    </main>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/analytics.js"></script>
+</body>
+
+</html>
