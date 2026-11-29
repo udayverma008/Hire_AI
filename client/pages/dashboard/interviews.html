@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Interviews | HireAI</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav"></nav>
+    </header>
+    <main class="wrap page">
+        <div class="app-page-heading">
+            <div><span class="eyebrow">SCHEDULING</span>
+                <h2>Interview schedule</h2>
+                <p>Plan candidate conversations and keep meeting details together.</p>
+            </div>
+        </div>
+        <div class="two-column-layout">
+            <section class="panel">
+                <h3>Schedule an interview</h3>
+                <form id="interviewForm" class="simple-form"><label>Candidate name<input name="candidate" required
+                            maxlength="100" placeholder="e.g. Alex Morgan"></label><label>Role<input name="role"
+                            required maxlength="120" placeholder="e.g. Product Designer"></label><label>Date and
+                        time<input name="when" type="datetime-local" required></label><label>Interviewer<input
+                            name="interviewer" required maxlength="100"
+                            placeholder="e.g. Jordan Lee"></label><label>Meeting link or location<input name="location"
+                            maxlength="300" placeholder="Video link or office room"></label><button class="btn">Schedule
+                        interview</button>
+                    <p role="status" id="interviewStatus"></p>
+                </form>
+            </section>
+            <section class="panel">
+                <div class="table-toolbar">
+                    <div>
+                        <h3>Upcoming interviews</h3>
+                        <p>Saved in this browser</p>
+                    </div>
+                </div>
+                <div id="interviewList" class="record-list"></div>
+            </section>
+        </div>
+    </main>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/interviews.js"></script>
+</body>
+
+</html>
