@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Find CVs | HireAI</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav"></nav>
+    </header>
+    <main class="wrap page">
+        <div class="app-page-heading">
+            <div><span class="eyebrow">TALENT MANAGEMENT</span>
+                <h2>Candidate pipeline</h2>
+                <p>Review applicants and keep each hiring decision moving.</p>
+            </div><a class="btn" href="../jobs/jobs.html">View jobs ↗</a>
+        </div>
+        <section class="stat-grid">
+            <article class="stat-card"><small>Total applicants</small><b id="candidateTotal">—</b><span>Across your open
+                    roles</span></article>
+            <article class="stat-card"><small>In review</small><b id="candidateReview">—</b><span>Ready for your next
+                    step</span></article>
+            <article class="stat-card"><small>Shortlisted</small><b id="candidateShortlist">—</b><span>Strong potential
+                    matches</span></article>
+        </section>
+        <section class="panel table-panel" id="interested">
+            <div class="table-toolbar">
+                <div>
+                    <h3>Applicants</h3>
+                    <p id="candidateCount">Loading applicants…</p>
+                </div>
+                <div class="table-filters"><input id="candidateSearch" type="search"
+                        placeholder="Search candidates"><select id="candidateStatus">
+                        <option value="">All statuses</option>
+                        <option>Submitted</option>
+                        <option>In review</option>
+                        <option>Shortlisted</option>
+                        <option>Rejected</option>
+                        <option>Hired</option>
+                    </select></div>
+            </div>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Applied role</th>
+                            <th>Applied</th>
+                            <th>Status</th>
+                            <th>Profile, interview, status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidateRows">
+                        <tr>
+                            <td colspan="5">Loading candidates…</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="candidateEmpty" hidden>No applicants yet. Candidates who apply to your jobs will
+                appear here.</p>
+        </section>
+    </main>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/candidates.js"></script>
+</body>
+
+</html>
