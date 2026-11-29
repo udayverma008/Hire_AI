@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Offers | HireAI</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/app.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav"></nav>
+    </header>
+    <main class="wrap page">
+        <div class="app-page-heading">
+            <div><span class="eyebrow">OFFER MANAGEMENT</span>
+                <h2>Offers</h2>
+                <p>Create an offer record and track its current decision.</p>
+            </div>
+        </div>
+        <div class="stat-grid" id="offerStats">
+            <article class="stat-card"><small>Total offers</small><b id="offerTotal">0</b><span>Saved in this
+                    browser</span></article>
+            <article class="stat-card"><small>Pending</small><b id="offerPending">0</b><span>Waiting for a
+                    response</span></article>
+            <article class="stat-card"><small>Accepted</small><b id="offerAccepted">0</b><span>Ready for the next
+                    step</span></article>
+        </div>
+        <section class="panel table-panel">
+            <div class="table-toolbar">
+                <div>
+                    <h3>Offer records</h3>
+                    <p>Manage candidate, role, salary and status.</p>
+                </div><button class="btn" id="showOfferForm">＋ New offer</button>
+            </div>
+            <form id="offerForm" class="inline-form" hidden><label>Candidate<input name="candidate" required
+                        maxlength="100"></label><label>Role<input name="role" required
+                        maxlength="120"></label><label>Salary<input name="salary" required maxlength="80"
+                        placeholder="e.g. ₹18 LPA"></label><label>Status<select name="status">
+                        <option>Pending</option>
+                        <option>Accepted</option>
+                        <option>Declined</option>
+                    </select></label><button class="btn">Save offer</button></form>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Position</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="offerRows"></tbody>
+                </table>
+            </div>
+            <p class="empty-state" id="offerEmpty" hidden>No offers yet. Use “New offer” to add one.</p>
+        </section>
+    </main>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/offers.js"></script>
+</body>
+
+</html>
