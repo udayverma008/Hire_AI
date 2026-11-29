@@ -81,7 +81,7 @@
 }
 
 .filter-card input {
-    accent-color: #7457e8
+    accent-color: #1677e8
 }
 
 .filter-card .muted {
@@ -106,8 +106,8 @@
     display: grid;
     place-items: center;
     border-radius: 12px;
-    background: #eee9ff;
-    color: #7457e8;
+    background: #eaf3ff;
+    color: #1677e8;
     font: 800 19px Manrope
 }
 
@@ -153,7 +153,7 @@
 }
 
 .save-job.saved {
-    color: #7457e8
+    color: #1677e8
 }
 
 .chips {
@@ -165,7 +165,7 @@
 
 .chips span {
     background: #f4f1ff;
-    color: #6452a4;
+    color: #3d6fa7;
     padding: 5px 9px;
     border-radius: 20px;
     font-size: 10px
@@ -179,7 +179,7 @@
 }
 
 .job-foot a {
-    color: #7457e8;
+    color: #1677e8;
     font-weight: 700
 }
 
@@ -232,7 +232,7 @@
 
 .back-link {
     font-size: 13px;
-    color: #7457e8
+    color: #1677e8
 }
 
 .form-note {
@@ -372,8 +372,8 @@
     border-radius: 18px;
     display: grid;
     place-items: center;
-    background: #eee9ff;
-    color: #7457e8;
+    background: #eaf3ff;
+    color: #1677e8;
     font: 800 21px Manrope
 }
 
@@ -421,7 +421,7 @@
 
 .panel-action {
     float: right;
-    color: #7457e8;
+    color: #1677e8;
     font-size: 12px;
     font-weight: 700
 }
@@ -449,9 +449,428 @@
 }.app-review-controls{display:flex;align-items:center;gap:8px}.app-review-controls select,.application-note{border:1px solid #e5e2eb;border-radius:8px;padding:8px 10px;background:#fff;color:#332d47;font:12px 'DM Sans',sans-serif}.application-note{display:block;width:100%;margin:8px 0 14px;resize:vertical}
 
 .tool-form .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tool-form .field-grid label{margin:0}.company-field[hidden]{display:none}
-.actions [data-logout]{border:0;background:transparent;color:#7457e8;font:700 12px 'DM Sans',sans-serif;cursor:pointer;padding:8px}
+.actions [data-logout]{border:0;background:transparent;color:#1677e8;font:700 12px 'DM Sans',sans-serif;cursor:pointer;padding:8px}
 /* Distinct, readable type for job search and job detail pages */
 .job-card,.job-card button,.job-card a,.job-card p,.job-card span,.job-card b,.filterbar,.filter-card,.results-head{font-family:'DM Sans',sans-serif}
 .job-title-row h2,.detail-card h1,.detail-card h2{font-family:Manrope,sans-serif}
 .job-title-row h2{font-weight:700;letter-spacing:-.35px}
 .job-title-row p,.job-desc{font-size:12px;line-height:1.65}
+
+
+/* ==========================================
+   HIREAI - CANDIDATE DASHBOARD DESIGN
+========================================== */
+
+/* Dashboard layout */
+
+.candidate-dashboard {
+    padding-top: 38px;
+}
+
+.candidate-dashboard .dash-layout {
+    align-items: start;
+}
+
+.candidate-dashboard .dash-side {
+    position: sticky;
+    top: 25px;
+    min-height: 440px;
+    box-shadow: 0 12px 30px #29233e15;
+}
+
+.sidebar-heading {
+    color: #a9a0c0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin: 12px 0 10px;
+    padding-left: 10px;
+}
+
+.candidate-dashboard .dash-side a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    margin: 4px 0;
+    transition: .2s ease;
+}
+
+.candidate-dashboard .dash-side a span {
+    font-size: 17px;
+}
+
+.candidate-dashboard .dash-side a:hover {
+    transform: translateX(3px);
+}
+
+/* Welcome section */
+
+.candidate-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.candidate-welcome h1 {
+    font: 800 clamp(25px, 3vw, 34px) Manrope, sans-serif;
+    letter-spacing: -1px;
+    margin: 10px 0;
+    color: #29233e;
+}
+
+.candidate-welcome .muted {
+    margin: 0;
+    font-size: 13px;
+}
+
+.candidate-welcome .btn {
+    text-decoration: none;
+    padding: 12px 19px;
+}
+
+/* Statistics cards */
+
+.candidate-dashboard .metric-grid {
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.candidate-dashboard .metric {
+    position: relative;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #29233e08;
+    transition: transform .2s ease,
+                box-shadow .2s ease;
+}
+
+.candidate-dashboard .metric:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #29233e12;
+}
+
+.metric-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: #eaf3ff;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    font-size: 21px;
+}
+
+.candidate-dashboard .metric strong {
+    font-size: 29px;
+    color: #29233e;
+    margin-bottom: 5px;
+}
+
+.candidate-dashboard .metric small {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #49435b;
+}
+
+.metric-caption {
+    display: block;
+    color: #9691a2;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* Panels */
+
+.candidate-dashboard .panel {
+    padding: 23px;
+    margin-top: 18px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #29233e08;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 5px 0 0;
+    font-size: 18px;
+    color: #29233e;
+}
+
+.panel-heading a,
+.profile-progress-panel > a {
+    color: #1677e8;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.panel-heading a:hover,
+.profile-progress-panel > a:hover {
+    text-decoration: underline;
+}
+
+/* Profile progress */
+
+.profile-progress-panel .muted {
+    font-size: 12px;
+    margin: 12px 0;
+}
+
+#profileProgressText {
+    color: #1677e8;
+    font-size: 19px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #f0edf7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1677e8, #89baf0);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+/* Application cards */
+
+.application-list {
+    display: grid;
+    gap: 12px;
+}
+
+.application-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #f0edf5;
+    border-radius: 11px;
+    transition: background .2s ease;
+}
+
+.application-item:hover {
+    background: #faf9ff;
+}
+
+.application-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.application-info h3 {
+    font-size: 13px;
+    margin: 0 0 5px;
+    color: #29233e;
+}
+
+.application-info p {
+    font-size: 11px;
+    color: #898497;
+    margin: 0;
+}
+
+.application-date {
+    font-size: 10px;
+    color: #9691a2;
+    margin-top: 5px;
+}
+
+.application-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.application-status.applied {
+    background: #eaf3ff;
+    color: #1677e8;
+}
+
+.application-status.shortlisted {
+    background: #e7f7ef;
+    color: #31845d;
+}
+
+.application-status.review {
+    background: #fff4df;
+    color: #a87319;
+}
+
+.application-status.rejected {
+    background: #fff0f0;
+    color: #d05252;
+}
+
+/* Recommended jobs */
+
+.recommended-jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.recommended-job-card {
+    border: 1px solid #eaf3ff;
+    padding: 16px;
+    border-radius: 12px;
+    transition: .2s ease;
+}
+
+.recommended-job-card:hover {
+    border-color: #b9a9f3;
+    transform: translateY(-3px);
+}
+
+.recommended-job-card h3 {
+    font: 700 14px Manrope, sans-serif;
+    margin: 12px 0 6px;
+    color: #29233e;
+}
+
+.recommended-job-card p {
+    font-size: 11px;
+    color: #898497;
+    margin: 5px 0;
+}
+
+.recommended-job-card a {
+    display: inline-block;
+    color: #1677e8;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 13px;
+    text-decoration: none;
+}
+
+/* Quick actions */
+
+.quick-actions {
+    display: grid;
+}
+
+.candidate-dashboard .activity-row {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 13px;
+    text-decoration: none;
+    color: #332d47;
+}
+
+.candidate-dashboard .activity-row > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    flex: none;
+    border-radius: 11px;
+    background: #eaf3ff;
+    font-size: 18px;
+}
+
+.candidate-dashboard .activity-row div {
+    flex: 1;
+}
+
+.candidate-dashboard .activity-row strong {
+    display: block;
+    font-size: 12px;
+}
+
+.candidate-dashboard .activity-row small {
+    display: block;
+    margin-top: 5px;
+}
+
+.candidate-dashboard .activity-row > span:last-child {
+    color: #1677e8;
+    font-size: 18px;
+}
+
+/* Responsive design */
+
+@media(max-width:760px) {
+
+    .candidate-dashboard {
+        padding-top: 25px;
+    }
+
+    .candidate-dashboard .dash-side {
+        position: static;
+        min-height: auto;
+        flex-wrap: nowrap;
+    }
+
+    .candidate-dashboard .dash-side .sidebar-heading {
+        display: none;
+    }
+
+    .candidate-dashboard .dash-side a {
+        padding: 11px;
+    }
+
+    .candidate-welcome {
+        align-items: flex-start;
+    }
+
+    .candidate-welcome .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .candidate-dashboard .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .recommended-jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .candidate-dashboard .panel {
+        padding: 17px;
+    }
+}
+
+@media(max-width:420px) {
+
+    .candidate-dashboard .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .application-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* Portfolio canvas styling for functional pages. */
+.page{padding-top:42px;padding-bottom:70px}.filterbar,.builder-toolbar,.tool-form{border-radius:7px;border-color:#e5e6eb;box-shadow:0 2px 8px #17172509}.filterbar input,.filterbar select,.results-head select,.tool-form input,.tool-form textarea,.tool-form select{border-color:#e2e3e8;border-radius:6px}.job-layout{gap:20px}.filter-card,.job-card,.detail-card,.panel{border-color:#e5e6eb;border-radius:7px;box-shadow:0 2px 8px #17172509}.job-card:hover{box-shadow:0 8px 20px #17172512}.candidate-dashboard .dash-side,.dash-side{background:#fff;border:1px solid #e5e6eb;border-radius:7px}.candidate-dashboard .dash-side a.active,.dash-side a.active{background:#1677e8;border-radius:5px}.candidate-dashboard .metric{border:1px solid #e5e6eb;border-radius:7px;box-shadow:none}.candidate-dashboard .panel{box-shadow:0 2px 8px #17172509}.detail-card{padding:clamp(24px,4vw,45px)}.profile-head{border-radius:7px}.tool-form{background:#fff}
+@media(max-width:680px){.page{padding-top:30px;padding-bottom:45px}.job-layout{grid-template-columns:1fr}.filter-card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.filter-card h3,.filter-card .muted{grid-column:1 / -1}}
