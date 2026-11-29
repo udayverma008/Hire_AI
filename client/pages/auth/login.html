@@ -1,17 +1,152 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Log in | HireAI</title>
 
-<link rel="stylesheet" href="../../assets/css/style.css"><link rel="stylesheet" href="../../assets/css/auth.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | HireAI</title>
+
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
 </head>
+
 <body>
-<main class="auth-shell login-shell">
-<aside class="auth-aside"><a class="logo" href="../../index.html"><b>H</b> Hire<span>AI</span></a><div><span class="eyebrow">WELCOME BACK</span><h1>Your next step is waiting.</h1><p>Sign in to pick up where you left off: explore roles, track applications, and keep your profile up to date.</p><div class="auth-quote">One good opportunity can change what comes next.</div></div><small>Smarter connections. Brighter careers.</small></aside>
-<section class="auth-main"><a class="back-link" href="../../index.html">← Back to home</a><div class="auth-card login-card"><span class="eyebrow">YOUR HIREAI ACCOUNT</span><h2>Log in</h2><p class="muted">Use the email and password you registered with.</p>
-<form id="loginForm"><label>Email address<input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<div class="password-input"><input type="password" id="password" name="password" autocomplete="current-password" required minlength="8" placeholder="Enter your password"><button type="button" data-toggle-password="password">Show</button></div></label><button class="btn auth-submit" type="submit">Log in <span>↗</span></button><p id="message" role="status" aria-live="polite" class="form-note"></p></form>
-<div class="login-links"><a href="forgot-password.html">Forgot password?</a><span>New to HireAI? <a href="register.html">Create an account</a></span></div></div></section>
-</main>
-<script src="../../assets/js/config.js"></script><script src="../../assets/js/api.js"></script><script src="../../assets/js/main.js"></script><script src="../../assets/js/auth.js"></script>
-</body></html>
+    <header class="header">
+        <nav class="nav wrap"></nav>
+    </header>
+
+
+    <main class="auth-shell login-shell">
+        <aside class="auth-aside">
+
+            <a class="logo" href="../../index.html">
+                <b>H</b> Hire<span>AI</span>
+            </a>
+
+            <div>
+                <span class="eyebrow">WELCOME BACK</span>
+
+                <h1>Your next step is waiting.</h1>
+
+                <p>
+                    Sign in to pick up where you left off.
+                    Explore opportunities, track applications,
+                    and build your career with HireAI.
+                </p>
+
+                <div class="auth-quote">
+                    One good opportunity can change what comes next.
+                </div>
+            </div>
+
+            <small>Smarter connections. Brighter careers.</small>
+
+        </aside>
+
+
+        <!-- Right Side -->
+        <section class="auth-main">
+
+            <a class="back-link" href="../../index.html">
+                ← Back to home
+            </a>
+
+            <div class="auth-card login-card">
+
+                <span class="eyebrow">YOUR HIREAI ACCOUNT</span>
+
+                <h2>Welcome back!</h2>
+
+                <p class="muted">
+                    Enter your credentials to access your account.
+                </p>
+
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <input type="hidden" name="role" value="Candidate">
+                    <div class="role-switch" aria-label="Choose account type"><button type="button" class="active"
+                            data-login-role="Candidate">Student</button><button type="button"
+                            data-login-role="Recruiter">Recruiter</button></div>
+
+                    <label for="email">
+                        Email address
+
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                            required>
+                    </label>
+
+
+                    <label for="password">
+                        Password
+
+                        <div class="password-input">
+
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                autocomplete="current-password" minlength="8" required>
+
+                            <button type="button" data-toggle-password="password" aria-label="Show password">
+                                Show
+                            </button>
+
+                        </div>
+                    </label>
+
+
+                    <button class="btn auth-submit" type="submit">
+                        Log in <span>↗</span>
+                    </button>
+
+
+                    <p id="message" class="form-note" role="status" aria-live="polite"></p>
+
+                </form>
+
+
+                <div class="demo-login-actions"><span>Demo sign-in · password: HireAI2026</span><div><a class="button-outline" href="login.html?preview=student">Sign in as student ↗</a><a class="button-outline" href="login.html?preview=recruiter">Sign in as recruiter ↗</a></div></div>
+
+                <!-- Additional Links -->
+                <div class="login-links">
+
+                    <a href="forgot-password.html">
+                        Forgot password?
+                    </a>
+
+                    <span>
+                        New to HireAI?
+                        <a href="register.html">
+                            Create an account
+                        </a>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script>
+        const previewRole = new URLSearchParams(location.search).get('preview');
+        const previewEmail = previewRole === 'student' ? 'student@hireai.demo' : previewRole === 'recruiter' ? 'recruiter@hireai.demo' : '';
+        if (previewEmail) {
+            document.getElementById('email').value = previewEmail;
+            document.getElementById('password').value = 'HireAI2026';
+            document.querySelector('[name="role"]').value = previewRole === 'recruiter' ? 'Recruiter' : 'Candidate';
+            document.querySelectorAll('[data-login-role]').forEach(button => button.classList.toggle('active', button.dataset.loginRole === (previewRole === 'recruiter' ? 'Recruiter' : 'Candidate')));
+        }
+    </script>
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script>document.querySelectorAll('[data-login-role]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-login-role]').forEach(item => item.classList.toggle('active', item === button)); document.querySelector('[name="role"]').value = button.dataset.loginRole; }));</script>
+</body>
+
+</html>
