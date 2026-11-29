@@ -7,9 +7,14 @@
     <title>Create account | HireAI</title>
     <link rel="stylesheet" href="../../assets/css/style.css">
     <link rel="stylesheet" href="../../assets/css/auth.css">
+    <link rel="stylesheet" href="../../assets/css/app-shell.css">
 </head>
 
 <body>
+    <header class="header">
+        <nav class="nav wrap"></nav>
+    </header>
+
     <main class="auth-shell">
         <aside class="auth-aside"><a class="logo" href="../../index.html"><b>H</b> Hire<span>AI</span></a>
             <div><span class="eyebrow">YOUR NEXT CHAPTER</span>
@@ -23,13 +28,14 @@
                 <h2>Create your account</h2>
                 <p class="muted">Join as a candidate or recruiter.</p>
                 <div class="role-switch"><button class="active" type="button" data-role="Candidate">I'm a
-                        candidate</button><button type="button" data-role="Recruiter">I'm a recruiter</button></div>
+                        student</button><button type="button" data-role="Recruiter">I'm a recruiter</button></div>
                 <form id="registerForm">
                     <input type="hidden" name="role" value="Candidate"><label>Full name<input name="name" required
                             placeholder="e.g. Alex Morgan"></label><label>Email address<input type="email" required
-                            name="email" placeholder="you@example.com"></label><label>Password<input name="password" id="password" type="password"
-                            minlength="8" required placeholder="At least 8 characters"></label><label
-                        class="check"><input type="checkbox" required> I agree to the <a href="#terms">terms and privacy
+                            name="email" placeholder="you@example.com"></label><label>Password<input name="password"
+                            id="password" type="password" minlength="8" required
+                            placeholder="At least 8 characters"></label><label class="check"><input type="checkbox"
+                            required> I agree to the <a href="#terms">terms and privacy
                             policy</a></label><button class="btn auth-submit">Create account <span>↗</span></button>
                     <p role="status" class="form-note"></p>
                 </form>
@@ -37,8 +43,10 @@
             </div>
         </section>
     </main>
-    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/config.js"></script>
     <script src="../../assets/js/api.js"></script>
+    <script src="../../assets/js/site-nav.js"></script>
+<script src="../../assets/js/main.js"></script>
     <script src="../../assets/js/auth.js"></script>
     <script>document.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-role]').forEach(x => x.classList.remove('active')); b.classList.add('active'); document.querySelector('[name="role"]').value = b.dataset.role }))</script>
 </body>
