@@ -38,7 +38,7 @@
 }
 
 .auth-quote {
-    border-left: 2px solid #a994ff;
+    border-left: 2px solid #89baf0;
     padding: 12px 18px;
     margin-top: 40px;
     color: #e0dbef;
@@ -128,12 +128,12 @@
 }
 
 .check input {
-    accent-color: #7457e8
+    accent-color: #1677e8
 }
 
 .check a,
 .auth-switch a {
-    color: #7457e8;
+    color: #1677e8;
     font-weight: 700
 }
 
@@ -201,7 +201,7 @@
 .login-container button {
     width: 100%;
     padding: 14px;
-    background: #7457e8;
+    background: #1677e8;
     color: white;
     border: 0;
     border-radius: 9px;
@@ -210,7 +210,7 @@
 }
 
 .login-container a {
-    color: #7457e8;
+    color: #1677e8;
     font-weight: 700
 }
 
@@ -235,18 +235,273 @@
     .login-container {
         padding: 28px
     }
-}.login-shell .auth-aside{background:radial-gradient(circle at 75% 25%,#594b82 0,transparent 37%),linear-gradient(145deg,#29233e,#483a70)}
-.login-card{padding:34px;background:white;border:1px solid #eeebf4;border-radius:18px;box-shadow:0 20px 70px #33264e10}
-.login-card h2{font-size:34px}
-.login-card .muted{margin-bottom:23px}
-.login-card form>label{display:block;font-size:12px;font-weight:700;margin:16px 0;color:#332d47}
-.login-card input:not([type=checkbox]){width:100%;padding:13px 14px;border:1px solid #e6e3ec;border-radius:9px;margin-top:7px;font:14px 'DM Sans',sans-serif;color:#302a40}
-.login-card input:focus{border-color:#7457e8;outline:3px solid #7457e822}
-.password-input{position:relative}
-.password-input button{position:absolute;right:11px;top:17px;border:0;background:none;color:#7457e8;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
-.login-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:#777487}
-.login-links a{color:#7457e8;font-weight:700}
-.login-card .auth-submit{width:100%;margin-top:12px}
-.login-card .form-note{min-height:17px;margin:10px 0 0}
-.auth-submit:disabled{opacity:.65;cursor:wait}
-@media(max-width:760px){.login-card{padding:25px 21px}.login-links{flex-direction:column}}
+}
+
+.login-shell .auth-aside {
+    background: radial-gradient(circle at 75% 25%, #594b82 0, transparent 37%), linear-gradient(145deg, #29233e, #483a70)
+}
+
+.login-card {
+    padding: 34px;
+    background: white;
+    border: 1px solid #eeebf4;
+    border-radius: 18px;
+    box-shadow: 0 20px 70px #33264e10
+}
+
+.login-card h2 {
+    font-size: 34px
+}
+
+.login-card .muted {
+    margin-bottom: 23px
+}
+
+.login-card form>label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 16px 0;
+    color: #332d47
+}
+
+.login-card input:not([type=checkbox]) {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #e6e3ec;
+    border-radius: 9px;
+    margin-top: 7px;
+    font: 14px 'DM Sans', sans-serif;
+    color: #302a40
+}
+
+.login-card input:focus {
+    border-color: #1677e8;
+    outline: 3px solid #1677e822
+}
+
+.password-input {
+    position: relative
+}
+
+.password-input button {
+    position: absolute;
+    right: 11px;
+    top: 17px;
+    border: 0;
+    background: none;
+    color: #1677e8;
+    font: 700 11px 'DM Sans', sans-serif;
+    cursor: pointer
+}
+
+.login-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+    font-size: 11px;
+    color: #777487
+}
+
+.login-links a {
+    color: #1677e8;
+    font-weight: 700
+}
+
+.login-card .auth-submit {
+    width: 100%;
+    margin-top: 12px
+}
+
+.login-card .form-note {
+    min-height: 17px;
+    margin: 10px 0 0
+}
+
+.auth-submit:disabled {
+    opacity: .65;
+    cursor: wait
+}
+
+@media(max-width:760px) {
+    .login-card {
+        padding: 25px 21px
+    }
+
+    .login-links {
+        flex-direction: column
+    }
+}
+
+/* =====================================
+   HIREAI - AUTHENTICATION UI ENHANCEMENTS
+===================================== */
+
+/* Smooth page styling */
+.auth-shell {
+    overflow: hidden;
+}
+
+/* Left panel enhancements */
+.auth-aside {
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-aside .logo {
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.auth-aside h1 {
+    line-height: 1.15;
+}
+
+.auth-quote {
+    border-left-width: 3px;
+    border-radius: 3px;
+    line-height: 1.7;
+}
+
+/* Main login area */
+.auth-main {
+    background: #fcfbfe;
+}
+
+.back-link {
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.back-link:hover {
+    color: #1677e8;
+}
+
+/* Login card */
+.login-card {
+    transition: box-shadow .3s ease,
+                transform .3s ease;
+}
+
+.login-card:hover {
+    box-shadow: 0 24px 75px #33264e18;
+}
+
+/* Heading */
+.login-card h2 {
+    color: #211d32;
+}
+
+/* Input enhancements */
+.login-card input:not([type=checkbox]) {
+    height: 47px;
+    background: #fff;
+    transition: border-color .2s ease,
+                box-shadow .2s ease;
+}
+
+.login-card input:not([type=checkbox]):hover {
+    border-color: #c9bdf2;
+}
+
+.login-card input:not([type=checkbox]):focus {
+    border-color: #1677e8;
+    outline: none;
+    box-shadow: 0 0 0 4px #1677e81a;
+}
+
+/* Password visibility button */
+.password-input button {
+    height: 25px;
+    padding: 0 5px;
+}
+
+.password-input button:hover {
+    color: #4931a8;
+}
+
+/* Login button */
+.login-card .auth-submit {
+    min-height: 48px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: transform .2s ease,
+                box-shadow .2s ease,
+                opacity .2s ease;
+}
+
+.login-card .auth-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #1677e833;
+}
+
+.login-card .auth-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+/* Links */
+.login-links a {
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.login-links a:hover {
+    color: #392b9b;
+    text-decoration: underline;
+}
+
+/* Form status */
+.login-card .form-note {
+    line-height: 1.5;
+}
+
+/* Keyboard accessibility */
+.auth-card button:focus-visible,
+.auth-card a:focus-visible,
+.back-link:focus-visible {
+    outline: 3px solid #89baf0;
+    outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 760px) {
+
+    .auth-main {
+        background: #fcfbfe;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 28px 22px;
+    }
+
+    .login-card h2 {
+        font-size: 30px;
+    }
+
+    .login-links {
+        gap: 14px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+
+    .login-card {
+        padding: 23px 17px;
+    }
+
+    .login-card h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* Keep sign-in and registration within the same light HireAI portfolio system. */
+.auth-shell{min-height:calc(100vh - 98px);background:#f1f2f4;padding:32px;gap:22px}.auth-aside{background:#fff;color:#211d32;border:1px solid #e7e8ec;border-radius:8px;padding:38px;box-shadow:0 3px 12px #1717250b}.auth-aside p,.auth-quote{color:#6f7080}.auth-aside>small{color:#898a95}.auth-main{background:#fff;border:1px solid #e7e8ec;border-radius:8px;padding:32px;box-shadow:0 3px 12px #1717250b}.auth-card{max-width:480px}.auth-card input:not([type=checkbox]){border-radius:6px}.auth-submit{border-radius:7px}.auth-aside h1{color:#211d32}@media(max-width:760px){.auth-shell{padding:14px;gap:14px}.auth-aside,.auth-main{padding:25px;border-radius:7px}}
