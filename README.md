@@ -1,21 +1,15 @@
-# HireAI
+# HireAI Frontend
 
-HireAI is a recruitment and career platform prototype with a vanilla HTML/CSS/JavaScript frontend and a Node.js API. No third-party packages are required.
+HireAI is a static recruitment and career platform frontend built with HTML, CSS, and vanilla JavaScript. The repository contains no backend server.
 
-## Run it locally
+## Run the frontend
 
-1. Install Node.js 20 or newer.
-2. Open a terminal in the project folder.
-3. Run `cd server` and then `npm start`.
-4. Open `http://localhost:3000`.
+Open `client/index.html` in a browser, or open the `client` folder with VS Code Live Server. The root `index.html` redirects to the frontend landing page.
 
-The first start creates `server/data/hireai.json` with sample job listings. New accounts, profiles, recruiter job posts, applications, and saved roles are stored there. That local database is ignored by Git. Use a candidate account to apply for jobs, or select Recruiter during sign-up to post roles and manage applications.
+The demo interface stores account and workflow data in the browser's local storage when available. This data stays in that browser and is not shared with a server or other devices. The API adapter in `client/assets/js/api.js` provides local demo behavior for the frontend.
 
-## Current limits
+## Backend integration
 
-- This is suitable for local development and demonstration. The JSON file and in-memory sessions are not a production database/session store.
-- Email delivery and password reset need an email provider.
-- AI career suggestions are illustrative; a real AI provider requires a server-side API key.
-- To make the backend available publicly, deploy the Node server and its persistent storage over HTTPS. GitHub Pages alone can serve the static frontend but cannot run this API.
+A teammate can connect the frontend to an API by setting `apiBaseUrl` in `client/assets/js/config.js`. Backend services and deployment are outside this frontend repository.
 
 The resume builder supports local draft saving, font and color choices, optional photo, editable sections, and print-to-PDF.
