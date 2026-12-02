@@ -34,12 +34,12 @@
     return state;
   }
   function readState() {
-    const tabState = stateFromTab();
-    if (tabState) return normalizeState({ ...initialState(), ...tabState });
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) return normalizeState({ ...initialState(), ...JSON.parse(raw) });
     } catch (_) { /* file:// can disable local storage in some browsers. */ }
+    const tabState = stateFromTab();
+    if (tabState) return normalizeState({ ...initialState(), ...tabState });
     return normalizeState(memoryState || (memoryState = initialState()));
   }
   function writeState(state) {
@@ -130,7 +130,16 @@
     else if (parts.at(-2) === 'saved-jobs' && method === 'POST') { const user = requireUser(state, 'Candidate'), id = parts.at(-1); if (!jobById(state, id)) fail('This job could not be found.', 404); state.savedJobs[user.id] ||= []; if (!state.savedJobs[user.id].includes(id)) state.savedJobs[user.id].push(id); writeState(state); result = { ok: true }; }
     else if (parts.at(-2) === 'saved-jobs' && method === 'DELETE') { const user = requireUser(state, 'Candidate'), id = parts.at(-1); state.savedJobs[user.id] = (state.savedJobs[user.id] || []).filter(item => item !== id); writeState(state); result = { ok: true }; }
     else if (pathname.endsWith('/api/applications/mine')) { const user = requireUser(state, 'Candidate'); result = { applications: state.applications.filter(app => app.userId === user.id).map(app => applicationView(state, app)) }; }
-    else if (parts.at(-2) === 'applications' && method === 'PATCH') { requireUser(state, 'Recruiter'); const app = state.applications.find(item => item.id === parts.at(-1)); if (!app) fail('Application not found.', 404); app.status = body.status || app.status; writeState(state); result = { application: applicationView(state, app) }; }
+    else if (parts.at(-2) === 'applications' && method === 'PATCH') {
+      requireUser(state, 'Recruiter');
+      const app = state.applications.find(item => item.id === parts.at(-1));
+      const allowedStatuses = ['Submitted', 'In review', 'Shortlisted', 'Interview', 'Offer', 'Hired', 'Rejected'];
+      if (!app) fail('Application not found.', 404);
+      if (!allowedStatuses.includes(body.status)) fail('Choose a valid application status.');
+      app.status = body.status;
+      writeState(state);
+      result = { application: applicationView(state, app) };
+    }
     else if (pathname.endsWith('/api/profile') && method === 'GET') { const user = requireUser(state); result = { profile: profileFor(state, user) }; }
     else if (pathname.endsWith('/api/profile') && method === 'PATCH') { const user = requireUser(state); state.profiles[user.id] = { ...profileFor(state, user), ...body, role: user.role, name: String(body.name || user.name).trim() }; user.name = state.profiles[user.id].name; writeState(state); result = { profile: profileFor(state, user) }; }
     else if (parts.at(-2) === 'candidates' && method === 'GET') { requireUser(state, 'Recruiter'); const candidate = state.users.find(item => item.id === parts.at(-1) && item.role === 'Candidate'); if (!candidate) fail('Student profile not found.', 404); result = { candidate: { id: candidate.id, email: candidate.email, ...profileFor(state, candidate) } }; }

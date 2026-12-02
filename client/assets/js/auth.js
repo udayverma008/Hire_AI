@@ -109,8 +109,26 @@ if (loginForm) {
         message.textContent = 'Login successful! Opening dashboard...';
       }
 
-      // Redirect according to user role
-      location.href = window.hireAiApi.dashboardFor(payload.user);
+      const loading = document.getElementById('loginLoading');
+      if (loading) {
+        const nameParts = payload.user.name.trim().split(/\s+/).filter(Boolean);
+        const firstName = nameParts[0] || 'there';
+        const initials = nameParts.slice(0, 2).map(part => part[0]).join('').toUpperCase() || 'U';
+        document.getElementById('loginLoadingAvatar').textContent = initials;
+        document.getElementById('loginLoadingName').textContent = `Welcome back, ${firstName}`;
+        document.getElementById('loginLoadingRole').textContent = payload.user.role === 'Recruiter'
+          ? 'RECRUITER WORKSPACE'
+          : 'STUDENT WORKSPACE';
+        document.getElementById('loginLoadingCopy').textContent = payload.user.role === 'Recruiter'
+          ? 'Your hiring workspace is getting ready.'
+          : 'Finding opportunities that fit your profile.';
+        loading.hidden = false;
+        document.body.setAttribute('aria-busy', 'true');
+        await new Promise(resolve => setTimeout(resolve, 2400));
+      }
+
+      // Route to the dashboard for the account's saved role.
+      location.replace(window.hireAiApi.dashboardFor(payload.user));
 
     }
 

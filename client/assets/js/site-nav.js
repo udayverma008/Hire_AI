@@ -20,10 +20,14 @@
     <a class="side-link" data-page="settings" data-profile-link href="${href('pages/auth/login.html')}"><span class="side-icon">⚙</span><span>Profile &amp; settings</span></a>
     <a class="side-link" data-page="feedback" href="${href('pages/tools/feedback.html')}"><span class="side-icon">◌</span><span>Feedback</span></a>
     <div class="sidebar-user-wrap">
-      <a class="sidebar-user" data-profile-link href="${href('pages/auth/login.html')}" aria-label="Open your profile">
+      <button class="sidebar-user" type="button" aria-label="Open profile options" aria-haspopup="menu" aria-controls="sidebarAccountMenu" aria-expanded="false">
         <span class="user-avatar" data-user-avatar>G</span><span class="sidebar-user-copy"><b data-user-name>Guest</b><small data-user-role>HireAI member</small></span>
-      </a>
-      <button type="button" class="user-menu-button" aria-label="Open account options" aria-expanded="false">···</button>
+      </button>
+    </div>
+    <div class="sidebar-account-popover" id="sidebarAccountMenu" hidden>
+      <a data-profile-link href="${href('pages/auth/login.html')}">Log in</a>
+      <button type="button" data-logout hidden>Log out</button>
+      <small class="account-status" role="status" aria-live="polite"></small>
     </div>`;
 
   const topbar = document.createElement('div');
@@ -31,13 +35,17 @@
   topbar.innerHTML = `
     <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     <div class="topbar-title"><span class="topbar-kicker">HIREAI WORKSPACE</span><h1>${document.title.split('|')[0].trim() || 'Overview'}</h1></div>
-    <form class="global-search" role="search"><span aria-hidden="true">⌕</span><input aria-label="Search jobs" placeholder="Search jobs, skills, companies…"><kbd>⌘ K</kbd></form>
+    <form class="global-search" role="search"><span aria-hidden="true">⌕</span><input aria-label="Search jobs"><kbd>⌘ K</kbd></form>
     <button class="topbar-icon notification-button" type="button" aria-label="Notifications" aria-expanded="false">♧<i></i></button>
-    <a class="topbar-profile" data-profile-link href="${href('pages/auth/login.html')}" aria-label="Open your profile">
+    <button class="topbar-profile" type="button" aria-label="Open profile options" aria-haspopup="menu" aria-expanded="false" aria-controls="topbarProfileMenu">
       <span class="user-avatar" data-user-avatar>G</span><span class="topbar-profile-copy"><b data-user-name>Guest</b><small data-user-role>HireAI member</small></span><span class="profile-chevron" aria-hidden="true">↗</span>
-    </a>
+    </button>
     <div class="notification-popover" hidden><b>You’re all caught up</b><small>New applications and updates will appear here.</small></div>
-    <div class="profile-popover" hidden><a data-profile-link href="${href('pages/auth/login.html')}">Log in</a><button type="button" data-logout hidden>Log out</button></div>`;
+    <div class="profile-popover" id="topbarProfileMenu" hidden>
+      <a data-profile-link href="${href('pages/auth/login.html')}">Log in</a>
+      <button type="button" data-logout hidden>Log out</button>
+      <small class="account-status" role="status" aria-live="polite"></small>
+    </div>`;
   header.insertAdjacentElement('afterend', topbar);
 
   const overlay = document.createElement('button');
@@ -95,8 +103,9 @@
     document.querySelectorAll('[data-user-name]').forEach(el => { el.textContent = user.name; });
     document.querySelectorAll('[data-user-avatar]').forEach(el => { el.textContent = user.name.split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase(); });
     document.querySelectorAll('[data-profile-link]').forEach(link => { link.href = href('pages/tools/profile.html'); });
-    topbar.querySelector('[data-logout]').hidden = false;
+    document.querySelectorAll('[data-logout]').forEach(button => { button.hidden = false; });
     topbar.querySelector('.profile-popover [data-profile-link]').textContent = 'My profile';
+    nav.querySelector('.sidebar-account-popover [data-profile-link]').textContent = 'My profile';
     const dashboardLink = document.querySelector('[data-dashboard-link]');
     if (dashboardLink) dashboardLink.href = href(user.role === 'Recruiter' ? 'pages/dashboard/recruiter.html' : 'pages/dashboard/candidate.html');
   };
@@ -104,15 +113,32 @@
   if (window.hireAiApi) window.hireAiApi.request('/api/auth/me').then(({ user }) => setAccount(user)).catch(() => {});
 
   const popover = topbar.querySelector('.profile-popover');
-  const accountMenu = nav.querySelector('.user-menu-button');
+  const accountMenu = nav.querySelector('.sidebar-user');
+  const sidebarAccountPopover = nav.querySelector('.sidebar-account-popover');
+  const profileTrigger = topbar.querySelector('.topbar-profile');
   accountMenu.addEventListener('click', () => {
+    sidebarAccountPopover.hidden = !sidebarAccountPopover.hidden;
+    accountMenu.setAttribute('aria-expanded', String(!sidebarAccountPopover.hidden));
+    popover.hidden = true;
+    profileTrigger.setAttribute('aria-expanded', 'false');
+  });
+  profileTrigger.addEventListener('click', () => {
     popover.hidden = !popover.hidden;
-    accountMenu.setAttribute('aria-expanded', String(!popover.hidden));
+    profileTrigger.setAttribute('aria-expanded', String(!popover.hidden));
+    sidebarAccountPopover.hidden = true;
+    accountMenu.setAttribute('aria-expanded', 'false');
+    notifications.hidden = true;
   });
-  topbar.querySelector('[data-logout]').addEventListener('click', async () => {
-    await window.hireAiApi.request('/api/auth/logout', { method: 'POST' });
-    location.reload();
-  });
+  document.querySelectorAll('[data-logout]').forEach(button => button.addEventListener('click', async () => {
+    document.querySelectorAll('[data-logout]').forEach(item => { item.disabled = true; });
+    try {
+      await window.hireAiApi.request('/api/auth/logout', { method: 'POST' });
+      location.replace(href('pages/auth/login.html'));
+    } catch (error) {
+      document.querySelectorAll('[data-logout]').forEach(item => { item.disabled = false; });
+      document.querySelectorAll('.account-status').forEach(notice => { notice.textContent = error.message; });
+    }
+  }));
 
   const toggle = topbar.querySelector('#sidebarToggle');
   const closeSidebar = () => {
@@ -141,7 +167,10 @@
     if (event.key === 'Escape') {
       closeSidebar();
       popover.hidden = true;
+      sidebarAccountPopover.hidden = true;
       topbar.querySelector('.notification-popover').hidden = true;
+      accountMenu.setAttribute('aria-expanded', 'false');
+      profileTrigger.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -151,11 +180,16 @@
     notifications.hidden = !notifications.hidden;
     notificationButton.setAttribute('aria-expanded', String(!notifications.hidden));
     popover.hidden = true;
+    sidebarAccountPopover.hidden = true;
+    accountMenu.setAttribute('aria-expanded', 'false');
+    profileTrigger.setAttribute('aria-expanded', 'false');
   });
   document.addEventListener('click', event => {
     if (!topbar.contains(event.target) && !nav.contains(event.target)) {
       popover.hidden = true;
+      sidebarAccountPopover.hidden = true;
       accountMenu.setAttribute('aria-expanded', 'false');
+      profileTrigger.setAttribute('aria-expanded', 'false');
       notifications.hidden = true;
       notificationButton.setAttribute('aria-expanded', 'false');
     }

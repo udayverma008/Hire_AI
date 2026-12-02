@@ -29,7 +29,7 @@
                     <option>Explore a career change</option>
                     <option>Other</option>
                 </select></label><label>Share a little context<textarea id="context"
-                    placeholder="What are you working toward? Add a role, goal, or question."></textarea></label><button
+                    ></textarea></label><button
                 class="btn">Get guidance ✦</button>
             <div id="answer" role="status"></div>
         </form>
@@ -55,7 +55,7 @@
     <script src="../../assets/js/config.js"></script>
     <script src="../../assets/js/api.js"></script>
     <script src="../../assets/js/site-nav.js"></script>
-<script>document.getElementById('coach').onsubmit = e => { e.preventDefault(); const topic = document.getElementById('topic').value; document.getElementById('answer').textContent = `Sample guidance for “${topic}”: start with one clear goal, choose a concrete example from your experience, and describe the result. A connected AI service can provide personalized feedback.` }</script>
+    <script>document.getElementById('coach').onsubmit = e => { e.preventDefault(); const topic = document.getElementById('topic').value; document.getElementById('answer').textContent = `Sample guidance for “${topic}”: start with one clear goal, choose a concrete example from your experience, and describe the result. A connected AI service can provide personalized feedback.` }</script>
 </body>
 
 </html>

@@ -3,7 +3,8 @@
   const body = document.getElementById('candidateRows');
   const empty = document.getElementById('candidateEmpty');
   let applications = [];
-  const statuses = ['Submitted', 'In review', 'Shortlisted', 'Rejected', 'Hired'];
+  const statuses = ['Submitted', 'In review', 'Shortlisted', 'Interview', 'Offer', 'Rejected', 'Hired'];
+  const statusClass = status => status.toLowerCase() === 'in review' ? 'review' : status.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const cell = (text) => { const td = document.createElement('td'); td.textContent = text; return td; };
 
   function render() {
@@ -24,13 +25,14 @@
       copy.append(name, email); personWrap.append(initials, copy); person.append(personWrap);
       const role = cell(app.job?.title || 'Role');
       const applied = cell(new Date(app.createdAt).toLocaleDateString());
-      const statusCell = cell(''), badge = document.createElement('span'); badge.className = 'status-badge'; badge.textContent = app.status; statusCell.append(badge);
+      const statusLabel = app.status || 'Submitted';
+      const statusCell = cell(''), badge = document.createElement('span'); badge.className = `status-badge status-${statusClass(statusLabel)}`; badge.textContent = statusLabel; statusCell.append(badge);
       const actions = cell(''); actions.className = 'candidate-table-actions';
       const profile = document.createElement('a'); profile.className = 'button-outline'; profile.textContent = 'Profile'; profile.href = `candidate-profile.html?id=${encodeURIComponent(app.candidate?.id || app.userId)}`;
       const schedule = document.createElement('a'); schedule.className = 'button-outline'; schedule.textContent = 'Interview';
       schedule.href = `interviews.html?${new URLSearchParams({ candidate: app.candidate?.name || 'Student', role: app.job?.title || 'Role' })}`;
       const select = document.createElement('select'); select.className = 'table-select'; select.setAttribute('aria-label', `Update ${app.candidate?.name || 'student'} application status`);
-      statuses.forEach(value => { const option = document.createElement('option'); option.textContent = value; option.selected = value === app.status; select.append(option); });
+      statuses.forEach(value => { const option = document.createElement('option'); option.textContent = value; option.selected = value === statusLabel; select.append(option); });
       select.addEventListener('change', async () => {
         try { await api.request(`/api/applications/${app.id}`, { method: 'PATCH', body: JSON.stringify({ status: select.value }) }); app.status = select.value; render(); }
         catch (error) { select.value = app.status; alert(error.message); }

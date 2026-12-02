@@ -21,6 +21,12 @@ function setText(id, value) {
   if (element) element.textContent = value;
 }
 
+function applicationStatusClass(status) {
+  const key = String(status || 'Submitted').toLowerCase();
+  if (key === 'in review') return 'review';
+  return key.replace(/[^a-z0-9]+/g, '-');
+}
+
 function profileJobScore(job, profile) {
   const terms = `${profile.headline || ''} ${profile.skills || ''} ${profile.summary || ''}`
     .toLowerCase().split(/[^a-z0-9+#.]+/).filter(term => term.length > 2);
@@ -69,12 +75,16 @@ async function loadCandidateDashboard() {
       applicationsHost.append(makeNode('p', 'empty-state', 'No applications yet. Browse the recommended roles above to get started.'));
     } else {
       applications.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).forEach(application => {
-        const status = makeNode('span', 'status-pill', application.status);
-        applicationsHost.append(activityRow(
+        const statusLabel = application.status || 'Submitted';
+        const status = makeNode('span', `status-pill status-${applicationStatusClass(statusLabel)}`, statusLabel);
+        status.setAttribute('aria-label', `Application status: ${statusLabel}`);
+        const row = activityRow(
           application.job?.title || 'Job no longer available',
           `${application.job?.company || ''} · Applied ${new Date(application.createdAt).toLocaleDateString()}`,
           status
-        ));
+        );
+        row.classList.add('application-status-row');
+        applicationsHost.append(row);
       });
     }
   } catch (error) {
@@ -111,7 +121,7 @@ async function loadRecruiterDashboard() {
     setText('recruiterApplicantCount', applications.length);
     setText('recruiterReviewCount', applications.filter(app => ['Submitted', 'In review'].includes(app.status)).length);
     let interviewCount = 0;
-    try { interviewCount = api.storage.get('hireai.interviews.v1', []).length; } catch (_) {}
+    try { interviewCount = api.storage.get('hireai.interviews.v1', []).length; } catch (_) { }
     setText('recruiterInterviewCount', interviewCount);
 
     jobsHost.replaceChildren();
@@ -133,7 +143,8 @@ async function loadRecruiterDashboard() {
         const initials = makeNode('span', 'student-avatar', (application.candidate?.name || 'S').split(/\s+/).map(part => part[0]).slice(0, 2).join('').toUpperCase());
         const info = makeNode('div', 'student-info');
         info.append(makeNode('b', '', application.candidate?.name || 'Student'), makeNode('small', '', `${application.job?.title || 'Role'} · ${application.candidate?.headline || 'Profile available'}`));
-        const status = makeNode('span', 'status-pill', application.status);
+        const statusLabel = application.status || 'Submitted';
+        const status = makeNode('span', `status-pill status-${applicationStatusClass(statusLabel)}`, statusLabel);
         const actions = makeNode('div', 'student-actions');
         actions.append(profileLink(application), interviewLink(application));
         row.append(initials, info, status, actions);
@@ -171,4 +182,9 @@ if (createJobForm) {
 }
 
 if (document.getElementById('candidateApplications')) loadCandidateDashboard();
+if (document.getElementById('candidateApplications')) {
+  window.addEventListener('storage', event => {
+    if (event.key === 'hireai.frontend.demo.v1' || event.key === null) loadCandidateDashboard();
+  });
+}
 if (document.getElementById('recruiterJobs')) loadRecruiterDashboard();

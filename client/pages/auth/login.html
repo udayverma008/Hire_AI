@@ -74,7 +74,7 @@
                     <label for="email">
                         Email address
 
-                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                        <input type="email" id="email" name="email" autocomplete="email"
                             required>
                     </label>
 
@@ -84,7 +84,7 @@
 
                         <div class="password-input">
 
-                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                            <input type="password" id="password" name="password"
                                 autocomplete="current-password" minlength="8" required>
 
                             <button type="button" data-toggle-password="password" aria-label="Show password">
@@ -126,6 +126,21 @@
         </section>
 
     </main>
+
+    <div class="login-loading" id="loginLoading" hidden role="status" aria-live="polite" aria-busy="true">
+        <section class="login-loading-card">
+            <div class="login-loading-brand">
+                <span class="login-loading-mark" aria-hidden="true">H</span>
+                <span class="login-loading-brand-name">HireAI<small>CAREER WORKSPACE</small></span>
+            </div>
+            <span class="login-loading-avatar" id="loginLoadingAvatar">U</span>
+            <p class="login-loading-kicker">YOU’RE SIGNED IN</p>
+            <h2 id="loginLoadingName">Welcome back</h2>
+            <span class="login-loading-role" id="loginLoadingRole">STUDENT WORKSPACE</span>
+            <p class="login-loading-copy" id="loginLoadingCopy">Getting your next step ready…</p>
+            <div class="login-loading-track" aria-hidden="true"><span></span></div>
+        </section>
+    </div>
 
 
     <!-- JavaScript -->
