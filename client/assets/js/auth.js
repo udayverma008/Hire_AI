@@ -65,6 +65,13 @@ const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
 
+  // Keep an already signed-in user out of the login screen.
+  window.hireAiApi.request('/api/auth/me')
+    .then(({ user }) => {
+      location.replace(window.hireAiApi.dashboardFor(user));
+    })
+    .catch(() => {});
+
   loginForm.addEventListener('submit', async function (event) {
 
     event.preventDefault();
