@@ -105,8 +105,6 @@
                 </form>
 
 
-                <div class="demo-login-actions"><span>Demo sign-in · password: HireAI2026</span><div><a class="button-outline" href="login.html?preview=student">Sign in as student ↗</a><a class="button-outline" href="login.html?preview=recruiter">Sign in as recruiter ↗</a></div></div>
-
                 <!-- Additional Links -->
                 <div class="login-links">
 
@@ -131,16 +129,6 @@
 
 
     <!-- JavaScript -->
-    <script>
-        const previewRole = new URLSearchParams(location.search).get('preview');
-        const previewEmail = previewRole === 'student' ? 'student@hireai.demo' : previewRole === 'recruiter' ? 'recruiter@hireai.demo' : '';
-        if (previewEmail) {
-            document.getElementById('email').value = previewEmail;
-            document.getElementById('password').value = 'HireAI2026';
-            document.querySelector('[name="role"]').value = previewRole === 'recruiter' ? 'Recruiter' : 'Candidate';
-            document.querySelectorAll('[data-login-role]').forEach(button => button.classList.toggle('active', button.dataset.loginRole === (previewRole === 'recruiter' ? 'Recruiter' : 'Candidate')));
-        }
-    </script>
     <script src="../../assets/js/config.js"></script>
     <script src="../../assets/js/api.js"></script>
     <script src="../../assets/js/site-nav.js"></script>
